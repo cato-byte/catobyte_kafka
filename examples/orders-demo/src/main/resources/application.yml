@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: orders-demo
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      value-serializer: org.apache.kafka.common.serialization.ByteArraySerializer
+    streams:
+      application-id: orders-demo
+      properties:
+        processing.guarantee: exactly_once_v2
+        errors.dead.letter.queue.topic.name: orders.raw.dlq
+        deserialization.exception.handler: org.apache.kafka.streams.errors.LogAndContinueExceptionHandler
+  datasource:
+    url: jdbc:h2:file:./target/orders-demo;MODE=Oracle
+  sql:
+    init:
+      mode: always
+
+catobyte:
+  kafka:
+    sink:
+      create-offsets-table: true
+      dialect: oracle
